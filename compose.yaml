@@ -1,0 +1,29 @@
+# One PostgreSQL container for all Git worktrees of this project. The fixed
+# project name makes `docker compose up` in a second worktree reuse the running
+# container instead of starting another one, provided COMPOSE_PROJECT_NAME and
+# the POSTGRES_* values are the same everywhere. Worktrees differ only in their
+# database names. The defaults repeat those of src/server/env.server.ts; a test
+# compares them. The password is for this local container only.
+name: ${COMPOSE_PROJECT_NAME:-studio-journal}
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-studio_journal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55441}:5432"
+    volumes:
+      # Postgres 18 keeps its data in /var/lib/postgresql/18/docker.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # TCP on purpose: the init phase only listens on the Unix socket.
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d postgres']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+volumes:
+  pgdata:

@@ -1,0 +1,37 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+# Overrides of this checkout. .infisical.json is tracked: it names the Infisical
+# project and holds no secret.
+.env
+.env.*
+!.env.example
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
+
+# typescript
+*.tsbuildinfo
+
+# Test runs
+test-results
+__screenshots__
+.vitest
+.verify-log.jsonl
+
+# Output of the Playwright CLI and MCP server; may contain credentials
+.playwright
+.playwright-cli
+.playwright-mcp
+
+# Personal client settings
+.claude/settings.local.json
+
+# Pictures for the owner, made from the running app
+screenshots/

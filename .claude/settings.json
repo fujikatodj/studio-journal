@@ -1,0 +1,37 @@
+{
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "docker": {
+      "source": { "source": "github", "repo": "docker/skills" }
+    },
+    "gsap-skills": {
+      "source": { "source": "github", "repo": "greensock/gsap-skills" }
+    }
+  },
+  "enabledPlugins": {
+    "docker-skills@docker": true,
+    "gsap-skills@gsap-skills": true,
+    "mcp-server-dev@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pnpm verify)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm check)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm build)",
+      "Bash(pnpm test)",
+      "Bash(pnpm test:server)",
+      "Bash(pnpm test:client)",
+      "Bash(pnpm test:e2e)",
+      "Bash(pnpm exec intent list)",
+      "Bash(pnpm exec intent load *)",
+      "Bash(docker compose ps)"
+    ]
+  }
+}

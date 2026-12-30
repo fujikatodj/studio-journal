@@ -1,0 +1,19 @@
+packages: []
+
+allowBuilds:
+  esbuild: true
+  lightningcss: true
+  unrs-resolver: true
+  msw: false
+
+# Packages whose agent skills are linked on install (`pnpm approve <package>`).
+permissions:
+  drizzle-kit:
+    skills: true
+
+# Where they are linked. Without this, `pnpm approve` asks for directories and
+# saves the answer in the global pnpm config.
+skills:
+  dirs:
+    - .claude/skills
+    - .agents/skills

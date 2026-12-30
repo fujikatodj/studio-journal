@@ -1,0 +1,25 @@
+# MCP servers for Codex in this repository. Codex reads this file only after the
+# folder is trusted. Same servers as `.mcp.json`; sources in `docs/tooling.md`.
+
+[mcp_servers.shadcn]
+command = "pnpm"
+args = ["exec", "shadcn", "mcp"]
+
+[mcp_servers.drizzle]
+command = "pnpm"
+args = ["exec", "drizzle-kit", "mcp"]
+
+[mcp_servers.better-auth]
+url = "https://mcp.better-auth.com/mcp"
+
+# npx downloads the pinned package on first use, which can exceed the default
+# start limit of 10 seconds.
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@0.0.88", "--isolated"]
+startup_timeout_sec = 60
+
+[mcp_servers.eslint]
+command = "npx"
+args = ["-y", "@eslint/mcp@0.3.17"]
+startup_timeout_sec = 60
