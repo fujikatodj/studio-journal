@@ -85,6 +85,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       "/cms",
       "/cms/sample-1",
       "/cms/new",
+      "/dashboard",
     ]) {
       await gotoHydrated(page, path)
       for (const width of [375, 768, 1280]) {
