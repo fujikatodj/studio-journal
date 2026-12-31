@@ -19,6 +19,7 @@ code. To judge now: do the pages, the writing flow and the tone fit?
 | `/journal/<address>` | Visitors | One article |
 | `/cms` | Owner | All articles, filter by draft or published |
 | `/cms/<id>`, `/cms/new` | Owner | Write, preview, publish, take back, delete |
+| `/dashboard` | Owner | Nine glass plates with sample metrics, without header, footer or sidebar |
 
 The path that has to work: new article → save as draft → publish → it is on the
 website → take back → it is gone.
